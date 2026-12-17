@@ -39,12 +39,13 @@ Os dados de exemplo em `src/config/` são públicos. Substitua-os antes de publi
 - Em `site.ts`, defina `site.url` com a URL pública HTTPS. O Astro e o sitemap usam esse valor. Revise também `lang` e `seo`.
 - Em `navigation.ts`, mantenha links para páginas existentes. Em `social.ts`, substitua o endereço de exemplo pelo perfil público.
 
-Use `[]` para listas vazias e omita campos opcionais sem conteúdo. A página inicial ainda não exibe esses dados.
+Use `[]` para listas vazias e omita campos opcionais sem conteúdo. A amostra usa o nome da empresa, o primeiro e-mail e os horários. Sem e-mail ou horários, ela oculta o controle correspondente.
 
 ## Onde editar
 
 - `src/pages/index.astro` define a página inicial.
-- `src/styles/global.css` importa o Tailwind. A página inicial ainda não carrega esse arquivo.
+- `src/styles/global.css` importa o Tailwind. A página inicial carrega os tokens de `@theme`. Altere `--color-primary` para trocar a cor principal e `--spacing-section` para ajustar o espaçamento vertical das seções. Confira o contraste após mudar a paleta.
+- Em `src/components/ui/`, `Section` já inclui `Container`, que limita a largura e define as margens. `SectionHeading` usa `h2` por padrão e aceita `as="h1"` ou `as="h3"`. Use `ButtonLink` com `href` para navegação e `Button` para ações.
 - `public/` contém os arquivos copiados sem transformação para o site.
 - `astro.config.mjs` configura o plugin do Tailwind e a integração de sitemap. O build gera `dist/sitemap-index.xml`.
 

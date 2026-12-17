@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+import Container from '@/components/ui/Container.astro';
+
+type Props = HTMLAttributes<'section'>;
+const { class: className, ...attrs } = Astro.props;
+---
+
+<section class:list={['py-section', className]} {...attrs}>
+  <Container>
+    <slot />
+  </Container>
+</section>

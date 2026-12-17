@@ -1,0 +1,13 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'h2'> & { as?: 'h1' | 'h2' | 'h3' };
+const { as: Heading = 'h2', class: className, ...attrs } = Astro.props;
+---
+
+<Heading
+  class:list={['font-heading text-heading tracking-tight text-balance', className]}
+  {...attrs}
+>
+  <slot />
+</Heading>

@@ -1,0 +1,10 @@
+---
+import type { HTMLAttributes } from 'astro/types';
+
+type Props = HTMLAttributes<'a'> & { href: string };
+const { class: className, ...attrs } = Astro.props;
+---
+
+<a class:list={['button', className]} {...attrs}>
+  <slot />
+</a>

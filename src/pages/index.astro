@@ -1,16 +1,102 @@
 ---
+import { ArrowUpRight, Asterisk, Clock, X } from '@lucide/astro';
+import Button from '@/components/ui/Button.astro';
+import ButtonLink from '@/components/ui/ButtonLink.astro';
+import Section from '@/components/ui/Section.astro';
+import SectionHeading from '@/components/ui/SectionHeading.astro';
+import { company } from '@/config/company';
+import { site } from '@/config/site';
+import '@/styles/global.css';
+
+const [email] = company.emails;
 ---
 
-<html lang="en">
+<html lang={site.lang}>
   <head>
     <meta charset="utf-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
     <meta name="viewport" content="width=device-width" />
     <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
+    <title>{site.seo.title}</title>
   </head>
   <body>
-    <h1>Astro</h1>
+    <main>
+      <Section aria-labelledby="titulo">
+        <div class="grid items-center gap-10 lg:grid-cols-[1.15fr_1fr] lg:gap-16">
+          <div>
+            <p class="mb-10 flex items-center gap-2 font-semibold">
+              <Asterisk
+                aria-hidden="true"
+                size={36}
+                stroke-width={3}
+                class="shrink-0 text-primary"
+              />
+              {company.name}
+            </p>
+            <SectionHeading as="h1" id="titulo">
+              Design de <em class="text-primary">marcas</em>
+            </SectionHeading>
+            <p class="mt-6 max-w-[42ch] text-muted">
+              Criamos identidades visuais para pequenos negócios, do primeiro esboço às cores,
+              letras e embalagens.
+            </p>
+            <div class="mt-8 flex flex-wrap gap-4">
+              {email && (
+                <ButtonLink href={`mailto:${email}`}>
+                  Enviar e-mail <ArrowUpRight size={20} aria-hidden="true" />
+                </ButtonLink>
+              )}
+              {company.hours.length > 0 && (
+                <>
+                  <Button
+                    popovertarget="horarios"
+                    class="border border-current bg-transparent text-ink hover:bg-soft"
+                  >
+                    <Clock size={18} aria-hidden="true" /> Horários
+                  </Button>
+                  <div
+                    id="horarios"
+                    popover="auto"
+                    class="m-auto max-w-[90vw] rounded-panel bg-surface p-8 text-ink backdrop:bg-ink/40"
+                  >
+                    <p class="mb-3 font-bold">Horários de atendimento</p>
+                    {company.hours.map((hours) => (
+                      <p>{hours}</p>
+                    ))}
+                    <Button popovertarget="horarios" popovertargetaction="hide" class="mt-6">
+                      Fechar <X size={18} aria-hidden="true" />
+                    </Button>
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
+          <svg
+            viewBox="0 0 400 400"
+            aria-hidden="true"
+            class="mx-auto w-full max-w-lg rounded-panel bg-soft"
+          >
+            <path fill="var(--color-accent)" d="M0 0H200V200H0zM200 200H400V400H200z" />
+            <g fill="var(--color-ink)">
+              {Array.from({ length: 12 }, (_, i) => (
+                <ellipse cx="100" cy="50" rx="18" ry="48" transform={`rotate(${i * 30} 100 100)`} />
+              ))}
+              <path d="M0 400A200 200 0 0 1 200 200V400Z" />
+            </g>
+            <g fill="var(--color-surface)">
+              <circle cx="100" cy="100" r="25" />
+              <path d="M200 0A200 200 0 0 0 400 200V0Z" />
+              <path d="M50 400A150 150 0 0 1 200 250V300A100 100 0 0 0 100 400Z" />
+            </g>
+            <circle cx="300" cy="100" r="67" fill="var(--color-primary)" />
+            <path
+              fill="var(--color-soft)"
+              d="M200 200Q300 200 300 300Q300 200 400 200Q400 300 300 300Q400 300 400 400Q300 400 300 300Q300 400 200 400Q200 300 300 300Q200 300 200 200Z"
+            />
+          </svg>
+        </div>
+      </Section>
+    </main>
   </body>
 </html>

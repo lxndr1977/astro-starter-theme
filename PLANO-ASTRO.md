@@ -139,7 +139,7 @@ Use somente ao decidir lançar a versão. Substitua a data pela data real.
 - [x] 00 · Diagnóstico
 - [x] 01 · Instruções e validação inicial
 - [x] 02 · Configurações
-- [ ] 03 · Tema e UI
+- [x] 03 · Tema e UI
 - [ ] 04 · Layouts
 - [ ] 05 · Depoimentos em grade
 - [ ] 06 · Carrossel e catálogo
