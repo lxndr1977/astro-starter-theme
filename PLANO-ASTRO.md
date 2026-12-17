@@ -138,7 +138,7 @@ Use somente ao decidir lançar a versão. Substitua a data pela data real.
 
 - [x] 00 · Diagnóstico
 - [x] 01 · Instruções e validação inicial
-- [ ] 02 · Configurações
+- [x] 02 · Configurações
 - [ ] 03 · Tema e UI
 - [ ] 04 · Layouts
 - [ ] 05 · Depoimentos em grade
@@ -152,6 +152,8 @@ Use somente ao decidir lançar a versão. Substitua a data pela data real.
 - [ ] 11 · Preparação da versão 1.0.0
 
 **Validação inicial (01)** — Node.js 24.18.0 e npm 12.2.3. O Astro passou sem diagnósticos e gerou uma página estática. O Prettier apontou duas tabelas no plano e no roadmap, corrigidas nesta etapa. O sitemap foi ignorado por falta de `site`. Verificar novamente após configurar a URL pública na etapa 02.
+
+**Validação (02)** — `npm run validate` passou. O build gerou o índice e o sitemap da página inicial com a URL de `site.ts`, resolvendo o aviso da etapa 01. Foram conferidos o uso do nome no SEO, os links de telefone e WhatsApp e a codificação da mensagem.
 
 ## Registro de decisões e pendências
 
